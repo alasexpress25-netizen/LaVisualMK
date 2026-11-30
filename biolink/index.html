@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biolink profissional por R$ 200 · Sem mensalidade | LaVisualMk</title>
+  <meta name="description" content="Chega de pagar mensalidade pelo link da bio. Biolink completo com links, redes, vídeo, WhatsApp e painel de edição por R$ 200, pagamento único. Pronto no mesmo dia.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lavisualmk.alastecno.com/biolink/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Biolink profissional por R$ 200 · Sem mensalidade">
+  <meta property="og:description" content="Pagamento único, sem mensalidade, em português e espanhol, pronto no mesmo dia.">
+  <meta property="og:url" content="https://lavisualmk.alastecno.com/biolink/">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="/lavisual.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white:#FFFFFF; --gold:#C9A244; --gold2:#e8c96a; --black:#020202; --dark2:#111111;
+      --font-title:'Cinzel',serif; --font-body:'Montserrat',sans-serif;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: var(--font-body); background: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; }
+    img, video { max-width: 100%; display: block; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+      padding: .8rem 4rem; background: rgba(2,2,2,.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,162,68,.15); }
+    .nav-logo { display:flex; align-items:center; font-family: var(--font-title); font-weight:700; font-size:1.3rem; letter-spacing:.12em; color: var(--gold); text-decoration:none; }
+    .nav-logo img { height:36px; width:auto; margin-right:.7rem; border-radius:4px; }
+    .nav-logo span { color: var(--white); font-weight:600; }
+    .nav-right { display:flex; align-items:center; gap:1.8rem; }
+    .nav-right a.back { font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.65); text-decoration:none; }
+    .nav-right a.back:hover { color: var(--gold); }
+
+    /* BUTTONS */
+    .btn { display:inline-block; font-family:var(--font-body); font-weight:600; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;
+      text-decoration:none; padding: 1rem 2rem; border:1px solid var(--gold); transition: background .25s, color .25s, transform .2s; text-align:center; }
+    .btn-gold { background: var(--gold); color: var(--black); }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--gold); }
+    .btn-ghost:hover { background: var(--gold); color: var(--black); }
+    .btn-sm { padding:.65rem 1.4rem; font-size:.72rem; }
+
+    section { padding: 6rem 4rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .eyebrow { font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color: var(--gold); font-weight:600; margin-bottom:1rem; }
+    h1, h2, h3 { font-family: var(--font-title); font-weight:700; line-height:1.15; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-bottom: 1rem; }
+    .lead { color: rgba(255,255,255,.72); font-size:1.02rem; max-width: 640px; }
+    .center { text-align:center; } .center .lead { margin-left:auto; margin-right:auto; }
+
+    /* HERO */
+    .hero { padding-top: 5rem; padding-bottom: 4rem; text-align:center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,162,68,.16), transparent 60%); }
+    .promo-badge { display:inline-block; border:1px solid rgba(201,162,68,.5); color: var(--gold2); font-size:.72rem; letter-spacing:.18em;
+      text-transform:uppercase; font-weight:600; padding:.5rem 1.1rem; border-radius:99px; margin-bottom:1.6rem; }
+    .hero h1 { font-size: clamp(2rem, 5.2vw, 3.8rem); max-width: 860px; margin: 0 auto 1.2rem; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero .lead { margin: 0 auto 2.2rem; font-size:1.1rem; }
+    .hero-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .hero-price { margin-top: 2.2rem; color: rgba(255,255,255,.6); font-size:.9rem; }
+    .hero-price b { color: var(--gold2); font-size:1.4rem; font-family: var(--font-title); }
+
+    /* VIDEO */
+    .video-wrap { max-width: 980px; margin: 0 auto; border:1px solid rgba(201,162,68,.35); box-shadow: 0 20px 80px rgba(201,162,68,.12); background:#000; }
+    .video-wrap video { width:100%; aspect-ratio:16/9; background:#000; }
+    .video-note { text-align:center; margin-top:1.2rem; color:rgba(255,255,255,.55); font-size:.85rem; }
+
+    /* BENEFITS */
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+    .card { background: var(--dark2); border:1px solid rgba(201,162,68,.15); padding: 1.8rem; transition: border-color .3s, transform .3s; }
+    .card:hover { border-color: rgba(201,162,68,.5); transform: translateY(-3px); }
+    .card .ico { font-size:1.6rem; margin-bottom:.8rem; }
+    .card h3 { font-size:1rem; letter-spacing:.04em; margin-bottom:.5rem; color: var(--gold2); }
+    .card p { font-size:.9rem; color: rgba(255,255,255,.68); }
+
+    /* COMPARE */
+    .compare { display:grid; grid-template-columns: 1fr 1fr; gap:1.2rem; margin-top:3rem; }
+    .cmp { padding: 2.2rem; border:1px solid rgba(255,255,255,.12); background: var(--dark2); }
+    .cmp.us { border-color: var(--gold); background: linear-gradient(160deg, rgba(201,162,68,.12), var(--dark2)); }
+    .cmp h3 { font-size:1.1rem; margin-bottom:1.2rem; }
+    .cmp .big { font-family: var(--font-title); font-size:2.4rem; font-weight:900; margin-bottom:1rem; }
+    .cmp.us .big { color: var(--gold2); }
+    .cmp ul { list-style:none; display:grid; gap:.6rem; font-size:.92rem; color: rgba(255,255,255,.75); }
+    .cmp li::before { content:'✕'; color:#b85c5c; margin-right:.6rem; font-weight:700; }
+    .cmp.us li::before { content:'✓'; color: var(--gold); }
+
+    /* PRICE */
+    .price-box { max-width: 560px; margin: 3rem auto 0; text-align:center; border:1px solid var(--gold); padding: 3rem 2rem;
+      background: linear-gradient(160deg, rgba(201,162,68,.14), var(--dark2)); }
+    .price-box .tag { font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color: var(--gold2); font-weight:600; }
+    .price-box .price { font-family: var(--font-title); font-size: 4rem; font-weight:900; color: var(--gold2); line-height:1.1; margin:.6rem 0; }
+    .price-box .sub { color: rgba(255,255,255,.7); margin-bottom:1.6rem; }
+    .price-box ul { list-style:none; text-align:left; display:inline-grid; gap:.5rem; margin-bottom:2rem; font-size:.92rem; }
+    .price-box li::before { content:'✓'; color: var(--gold); margin-right:.6rem; font-weight:700; }
+    .extras { margin-top:1.6rem; font-size:.85rem; color: rgba(255,255,255,.6); }
+
+    /* STEPS */
+    .steps { counter-reset: s; display:grid; grid-template-columns: repeat(3,1fr); gap:1.2rem; margin-top:3rem; }
+    .step { padding:1.8rem; border-top:2px solid var(--gold); background: var(--dark2); counter-increment: s; }
+    .step::before { content: counter(s); font-family: var(--font-title); font-size:2rem; color: var(--gold); display:block; margin-bottom:.4rem; }
+    .step h3 { font-size:1rem; margin-bottom:.4rem; }
+    .step p { font-size:.9rem; color: rgba(255,255,255,.68); }
+
+    /* FAQ */
+    details { border-bottom:1px solid rgba(255,255,255,.12); padding: 1.2rem 0; max-width: 780px; margin: 0 auto; }
+    summary { cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+    summary::after { content:'+'; color: var(--gold); font-size:1.3rem; line-height:1; }
+    details[open] summary::after { content:'–'; }
+    details p { margin-top:.8rem; color: rgba(255,255,255,.7); font-size:.93rem; }
+
+    /* FINAL CTA + FOOTER */
+    .final { text-align:center; background: radial-gradient(ellipse at 50% 100%, rgba(201,162,68,.16), transparent 65%); }
+    footer { padding: 2rem 4rem; border-top:1px solid rgba(201,162,68,.15); text-align:center; font-size:.78rem; color: rgba(255,255,255,.45); }
+    footer a { color: var(--gold); text-decoration:none; }
+
+    .wa-float { position:fixed; right:1.4rem; bottom:1.4rem; z-index:60; background:#25D366; color:#fff; width:56px; height:56px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,.45); text-decoration:none; font-size:1.6rem; }
+
+    @media (max-width: 900px) {
+      nav { padding:.8rem 1.2rem; } .nav-right a.back { display:none; }
+      section { padding: 4rem 1.3rem; }
+      .grid, .steps { grid-template-columns: 1fr 1fr; }
+      .compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid, .steps { grid-template-columns: 1fr; }
+      .hero-actions .btn { width:100%; }
+      .nav-logo { font-size:1.05rem; } .nav-logo img { height:30px; }
+      footer { padding:2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="/" translate="no"><img src="/lavisual.png" alt="LaVisualMk" width="100" height="36">La&nbsp;<span>VisualMk</span></a>
+    <div class="nav-right">
+      <a class="back" href="/">← Voltar ao site</a>
+      <a class="btn btn-gold btn-sm" href="#preco">Quero meu Biolink</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="promo-badge">🔥 Promoção até fevereiro de 2027</div>
+      <h1>Seu link da bio, profissional. <em>Pague uma vez.</em> Sem mensalidade.</h1>
+      <p class="lead">Links, redes sociais, vídeo em destaque, WhatsApp e painel para você mesmo editar. Em português e espanhol, pronto no mesmo dia.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/5548991981937?text=Ol%C3%A1%2C%20quero%20o%20meu%20Biolink%20por%20R%24%20200!" target="_blank" rel="noopener" data-track="biolink-hero-whatsapp">Quero meu Biolink</a>
+        <a class="btn btn-ghost" href="https://biolink.alastecno.com" target="_blank" rel="noopener" data-track="biolink-hero-demo">Ver funcionando →</a>
+      </div>
+      <p class="hero-price">Promoção: <b>R$ 200</b> · pagamento único · sem mensalidade</p>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section style="padding-top:1rem">
+    <div class="wrap">
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" aria-label="Vídeo de apresentação do Biolink">
+          <source src="https://pub-0a20faa9d44b482b8257219d4348edef.r2.dev/049c4783-0725-4395-9618-c577e6ef1d8c/biolink-tv-horizontal-1920x1080.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
+      </div>
+      <p class="video-note">Quer mexer nele de verdade? <a href="https://biolink.alastecno.com" target="_blank" rel="noopener" style="color:var(--gold)">Abra o biolink demo</a>.</p>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section>
+    <div class="wrap center">
+      <div class="eyebrow">O que você leva</div>
+      <h2>Tudo que o seu Instagram precisa em um só link</h2>
+      <p class="lead">Um cartão de visitas digital que seu cliente abre, entende e chama no WhatsApp em segundos.</p>
+      <div class="grid" style="text-align:left">
+        <div class="card"><div class="ico">🔗</div><h3>Todos os seus links</h3><p>Site, redes, catálogo, localização. Tudo organizado em um só lugar.</p></div>
+        <div class="card"><div class="ico">🎬</div><h3>Vídeo em destaque</h3><p>Mostre seu trabalho em vídeo logo na primeira tela.</p></div>
+        <div class="card"><div class="ico">💬</div><h3>WhatsApp direto</h3><p>O cliente toca e a conversa abre no seu WhatsApp.</p></div>
+        <div class="card"><div class="ico">✏️</div><h3>Você mesmo edita</h3><p>Painel simples para trocar textos, cores e links quando quiser.</p></div>
+        <div class="card"><div class="ico">🌎</div><h3>Português e espanhol</h3><p>Seletor de idioma para atender turistas e clientes de fora.</p></div>
+        <div class="card"><div class="ico">📲</div><h3>Vira app no celular</h3><p>Seu cliente instala na tela inicial com um toque.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAÇÃO -->
+  <section style="background:var(--dark2)">
+    <div class="wrap center">
+      <div class="eyebrow">A diferença</div>
+      <h2>Mensalidade para sempre ou pagou uma vez e é seu?</h2>
+      <div class="compare" style="text-align:left">
+        <div class="cmp">
+          <h3>Ferramentas por assinatura</h3>
+          <div class="big">Todo mês</div>
+          <ul>
+            <li>Mensalidade para manter os recursos</li>
+            <li>Você aluga, não é seu</li>
+            <li>Layout igual ao de todo mundo</li>
+          </ul>
+        </div>
+        <div class="cmp us">
+          <h3>Biolink La Visual</h3>
+          <div class="big">R$ 200 uma vez</div>
+          <ul>
+            <li>Pagamento único, sem mensalidade</li>
+            <li>É seu: você edita quando quiser</li>
+            <li>Feito por uma agência local de Imbituba</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREÇO -->
+  <section id="preco">
+    <div class="wrap center">
+      <div class="eyebrow">Promoção de lançamento</div>
+      <h2>Quanto custa?</h2>
+      <p class="lead">Preço promocional válido até fevereiro de 2027.</p>
+      <div class="price-box">
+        <div class="tag">Biolink completo</div>
+        <div class="price">R$ 200</div>
+        <p class="sub">Pagamento único · Sem mensalidade</p>
+        <ul>
+          <li>Links, redes e vídeo em destaque</li>
+          <li>Botão de WhatsApp</li>
+          <li>Painel para você editar</li>
+          <li>Português e espanhol</li>
+          <li>Entrega no mesmo dia</li>
+        </ul><br>
+        <a class="btn btn-gold" href="https://wa.me/5548991981937?text=Ol%C3%A1%2C%20quero%20o%20meu%20Biolink%20por%20R%24%20200!" target="_blank" rel="noopener" data-track="biolink-preco-whatsapp">Quero meu Biolink por R$ 200</a>
+        <p class="extras">Quer páginas extras de cursos, serviços ou agenda? A partir de <b style="color:var(--gold2)">R$ 100</b> cada. Domínio próprio é opcional e vendido à parte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section style="background:var(--dark2)">
+    <div class="wrap center">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Simples e rápido</h2>
+      <div class="steps" style="text-align:left">
+        <div class="step"><h3>Você nos chama</h3><p>Toque no botão e mande uma mensagem pelo WhatsApp.</p></div>
+        <div class="step"><h3>Enviamos o essencial</h3><p>Nome do negócio, Instagram, WhatsApp, foto, cores e uma frase curta.</p></div>
+        <div class="step"><h3>Pronto no mesmo dia</h3><p>Você recebe o seu biolink no ar, já em português e espanhol.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="center"><div class="eyebrow">Dúvidas</div><h2>Perguntas frequentes</h2></div>
+      <div style="margin-top:2rem">
+        <details><summary>Preciso pagar mensalidade?</summary><p>Não. O Biolink é pagamento único de R$ 200 na promoção, sem mensalidade.</p></details>
+        <details><summary>Em quanto tempo fica pronto?</summary><p>No mesmo dia, depois que você nos enviar as informações do seu negócio.</p></details>
+        <details><summary>Consigo mudar textos, cores e links depois?</summary><p>Sim. Você tem um painel de edição para alterar tudo por conta própria.</p></details>
+        <details><summary>E se eu quiser páginas de cursos, serviços ou agenda?</summary><p>Podemos adicionar a partir de R$ 100 cada página. Qualquer personalização sob medida tem custo à parte.</p></details>
+        <details><summary>Posso usar meu próprio domínio?</summary><p>Sim, é opcional e cobrado à parte, pelo Hostinger ou outro registro de domínio.</p></details>
+        <details><summary>Até quando vale o preço de R$ 200?</summary><p>A promoção vale até fevereiro de 2027.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Chega de pagar mensalidade pelo link da bio</h2>
+      <p class="lead" style="margin:0 auto 2rem">Veja o biolink funcionando e peça o seu hoje.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/5548991981937?text=Ol%C3%A1%2C%20quero%20o%20meu%20Biolink%20por%20R%24%20200!" target="_blank" rel="noopener" data-track="biolink-final-whatsapp">Quero meu Biolink</a>
+        <a class="btn btn-ghost" href="https://biolink.alastecno.com" target="_blank" rel="noopener" data-track="biolink-final-demo">Ver funcionando →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 LaVisualMk · Marketing &amp; Estratégia · <a href="/">Voltar ao site</a>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5548991981937?text=Ol%C3%A1%2C%20quero%20o%20meu%20Biolink%20por%20R%24%20200!" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp">💬</a>
+
+</body>
+</html>
