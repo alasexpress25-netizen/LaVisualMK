@@ -548,6 +548,58 @@
       margin-top: .2rem;
     }
 
+    /* ─── PROMOÇÕES + PREÇOS (dados do Supabase) ───── */
+    #promocoes { background: var(--dark); padding: 5rem 4rem; border-top: 1px solid rgba(201,162,68,.25); border-bottom: 1px solid rgba(201,162,68,.25); }
+    #promocoes[hidden] { display: none; }
+    .promo-head { text-align: center; max-width: 760px; margin: 0 auto 2.5rem; }
+    .promo-title { font-family: var(--font-title); font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.15; margin-bottom: .8rem; }
+    .promo-title em { color: var(--gold); font-style: normal; }
+    .promo-title sup, .promo-card .asterisk { color: var(--gold); }
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); justify-content: center; gap: 1.2rem; }
+    .promo-card { position: relative; background: var(--dark2); border: 1px solid rgba(201,162,68,.35); padding: 1.8rem 1.5rem; display: flex; flex-direction: column; gap: .6rem; }
+    .promo-badge { align-self: flex-start; background: var(--gold); color: var(--black); font-size: .6rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; padding: .3rem .7rem; }
+    .promo-name { font-family: var(--font-title); font-size: 1.15rem; font-weight: 700; }
+    .promo-old { font-size: .85rem; color: rgba(255,255,255,.45); text-decoration: line-through; min-height: 1.2em; }
+    .promo-price { font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .promo-price small { font-size: .8rem; font-weight: 400; color: rgba(255,255,255,.55); }
+    .promo-until { font-size: .72rem; color: rgba(255,255,255,.5); letter-spacing: .05em; }
+    .promo-inc { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+    .promo-card .btn-promo { margin-top: auto; align-self: flex-start; font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .15rem; }
+    .promo-card .btn-promo:hover { color: var(--gold2); border-color: var(--gold2); }
+    .legal-note { max-width: 900px; margin: 2rem auto 0; font-size: .72rem; line-height: 1.7; color: rgba(255,255,255,.5); text-align: center; }
+    .asterisk { color: var(--gold); font-weight: 700; }
+
+    #precos { background: var(--dark); }
+    .prices-header { text-align: center; max-width: 760px; margin: 0 auto 3.5rem; }
+    .price-group { margin-bottom: 2.8rem; }
+    .price-group h3 { font-family: var(--font-title); font-size: 1.2rem; color: var(--gold); letter-spacing: .08em; margin-bottom: .8rem; padding-bottom: .6rem; border-bottom: 1px solid rgba(201,162,68,.35); }
+    .price-table { width: 100%; border-collapse: collapse; }
+    .price-table th { text-align: left; font-size: .62rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.4); padding: .6rem 1rem; }
+    .price-table th.col-price, .price-table td.col-price { text-align: right; white-space: nowrap; }
+    .price-table td { padding: 1.1rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; font-size: .92rem; }
+    .price-table tbody tr:hover { background: rgba(201,162,68,.05); }
+    .price-table .col-name { font-weight: 600; width: 32%; }
+    .price-table .col-inc { color: rgba(255,255,255,.6); font-size: .82rem; line-height: 1.7; }
+    .price-from { display: block; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+    .price-old { display: block; font-size: .8rem; color: rgba(255,255,255,.4); text-decoration: line-through; }
+    .price-val { font-weight: 700; font-size: 1.05rem; }
+    .price-val.is-promo { color: var(--gold); }
+    .price-per { font-size: .72rem; font-weight: 400; color: rgba(255,255,255,.5); }
+    .tag-promo { display: inline-block; margin-left: .5rem; background: var(--gold); color: var(--black); font-size: .55rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; padding: .15rem .45rem; vertical-align: middle; }
+    .prices-status { text-align: center; color: rgba(255,255,255,.55); font-size: .9rem; padding: 2rem 0; }
+    .prices-cta { text-align: center; margin-top: 2.5rem; }
+    @media (max-width: 1024px) { #promocoes { padding: 4rem 2.5rem; } }
+    @media (max-width: 768px) { #promocoes { padding: 3.5rem 1.5rem; } }
+    @media (max-width: 640px) {
+      .price-table thead { display: none; }
+      .price-table, .price-table tbody, .price-table tr, .price-table td { display: block; width: 100%; }
+      .price-table tr { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .price-table td { border: 0; padding: .25rem .2rem; }
+      .price-table .col-name { width: 100%; }
+      .price-table td.col-price { text-align: left; padding-top: .5rem; }
+    }
+    @media (max-width: 480px) { #promocoes { padding: 3rem 1.2rem; } }
+
     /* ─── SERVICES ─────────────────────────────────── */
     #servicos { background: var(--black); }
     .services-header {
@@ -1324,6 +1376,7 @@
       <ul class="nav-links">
         <li><a href="#sobre">Sobre nós</a></li>
         <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#precos" data-track="nav-precos">Preços</a></li>
         <li><a href="#diferencial">Diferencial</a></li>
         <li><a href="#resultados">Resultados</a></li>
         <li><a href="#contato">Contato</a></li>
@@ -1342,6 +1395,7 @@
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <a href="#sobre"       class="mobile-nav-link">Sobre nós</a>
     <a href="#servicos"    class="mobile-nav-link">Serviços</a>
+    <a href="#precos"      class="mobile-nav-link" data-track="mobile-precos">Preços</a>
     <a href="#diferencial" class="mobile-nav-link">Diferencial</a>
     <a href="#resultados"  class="mobile-nav-link">Resultados</a>
     <a href="#contato"     class="mobile-nav-link">Contato</a>
@@ -1411,6 +1465,18 @@
       </video>
     </div>
   </div>
+
+  <!-- ─── PROMOÇÕES (dinâmico · tabela servicios_precios) ─── -->
+  <section id="promocoes" hidden>
+    <div class="container">
+      <div class="promo-head">
+        <div class="section-label" style="display:block;">Ofertas</div>
+        <h2 class="promo-title">Aproveite nossas <em>promoções</em> e descontos especiais<sup>*</sup></h2>
+      </div>
+      <div class="promo-grid" id="promoGrid"></div>
+      <p class="legal-note"><span class="asterisk">*</span> Promoção variável conforme o interesse. Os preços e as promoções podem ser alterados sem aviso prévio.</p>
+    </div>
+  </section>
 
   <!-- ─── MARQUEE ───────────────────────────────────── -->
   <div class="marquee-strip">
@@ -1577,6 +1643,20 @@
       <div style="text-align:center; margin-top:3.5rem; opacity:0; transform:translateY(20px); transition:opacity .6s .2s, transform .6s .2s;" class="fade-up-item">
         <a class="btn-primary" href="#contato" data-track="btn-solicitar-proposta"><span>Solicitar proposta</span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ─── PLANOS E PREÇOS (dinâmico · tabela servicios_precios) ─── -->
+  <section id="precos">
+    <div class="container">
+      <div class="prices-header">
+        <div class="section-label" style="display:block;">Planos e preços</div>
+        <h2 class="section-title">Investimento <em>transparente</em></h2>
+        <p class="section-text">Confira os valores de referência dos nossos serviços. Cada projeto é único: solicite uma proposta e receba um valor ajustado ao seu negócio.</p>
+      </div>
+      <div id="pricesWrap"><p class="prices-status">Carregando preços…</p></div>
+      <p class="legal-note">Valores de referência. Preços e promoções podem ser alterados sem aviso prévio. Itens marcados com <span class="asterisk">*</span> estão em promoção variável conforme o interesse.</p>
+      <div class="prices-cta"><a class="btn-primary" href="#contato" data-track="btn-precos-proposta"><span>Solicitar proposta</span></a></div>
     </div>
   </section>
 
@@ -2433,6 +2513,142 @@
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="lead-capture.js"></script>
+
+  <!-- ─── PREÇOS E PROMOÇÕES · leitura do Supabase ─── -->
+  <script>
+  (function () {
+    var cfg = (typeof APP_CONFIG !== 'undefined') ? APP_CONFIG : {};
+    var SB_URL = cfg.supabaseUrl || 'https://redaqqxoeciycqgjhpbv.supabase.co';
+    var SB_KEY = cfg.supabaseAnonKey || 'sb_publishable_XYeljNeSm2awnovoTvzXiQ_va4cFyvU';
+
+    var GRUPOS = {
+      1: 'Biolink', 2: 'Sites e Landing Pages', 3: 'Páginas adicionais', 4: 'Formulários',
+      5: 'SEO', 6: 'Backup e Migração', 7: 'Hosting e Manutenção',
+      8: 'Branding e Identidade Visual', 9: 'Social Media', 10: 'Consultoria', 11: 'Bot de atendimento'
+    };
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function money(v, cur) {
+      var n = Number(v);
+      var frac = Number.isInteger(n) ? 0 : 2;
+      try {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: cur || 'BRL',
+          minimumFractionDigits: frac, maximumFractionDigits: frac }).format(n);
+      } catch (e) { return (cur || '') + ' ' + n; }
+    }
+    function hoje() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function fmtData(iso) { var p = String(iso).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function promoAtiva(r) {
+      if (r.precio_promo == null) return false;
+      return !r.promo_hasta || r.promo_hasta >= hoje();
+    }
+    function periodo(r) { return r.periodo ? ' / ' + r.periodo : ''; }
+
+    function renderPromos(rows) {
+      var promos = rows.filter(promoAtiva);
+      var sec = document.getElementById('promocoes');
+      var grid = document.getElementById('promoGrid');
+      if (!sec || !grid) return;
+      if (!promos.length) { sec.hidden = true; return; }
+      grid.textContent = '';
+      promos.forEach(function (r) {
+        var c = el('div', 'promo-card');
+        c.appendChild(el('span', 'promo-badge', 'Promoção'));
+        c.appendChild(el('div', 'promo-name', r.nombre));
+        c.appendChild(el('div', 'promo-old', r.precio != null ? money(r.precio, r.moneda) : ''));
+        var p = el('div', 'promo-price', (r.desde ? 'a partir de ' : '') + money(r.precio_promo, r.moneda));
+        p.appendChild(el('span', 'asterisk', '*'));
+        if (r.periodo) p.appendChild(el('small', null, periodo(r)));
+        c.appendChild(p);
+        if (r.promo_hasta) c.appendChild(el('div', 'promo-until', 'Válida até ' + fmtData(r.promo_hasta)));
+        if (r.incluye) c.appendChild(el('div', 'promo-inc', r.incluye));
+        var a = el('a', 'btn-promo', 'Quero aproveitar →');
+        a.href = '#contato';
+        a.setAttribute('data-track', 'promo-' + r.codigo);
+        c.appendChild(a);
+        grid.appendChild(c);
+      });
+      sec.hidden = false;
+    }
+
+    function priceCell(r) {
+      var td = el('td', 'col-price');
+      var ativa = promoAtiva(r);
+      if (r.desde) td.appendChild(el('span', 'price-from', 'a partir de'));
+      if (ativa) {
+        if (r.precio != null) td.appendChild(el('span', 'price-old', money(r.precio, r.moneda)));
+        var v = el('span', 'price-val is-promo', money(r.precio_promo, r.moneda));
+        v.appendChild(el('span', 'asterisk', '*'));
+        td.appendChild(v);
+      } else if (r.precio != null && r.precio_max != null) {
+        td.appendChild(el('span', 'price-val', money(r.precio, r.moneda) + ' – ' + money(r.precio_max, r.moneda)));
+      } else if (r.precio != null) {
+        td.appendChild(el('span', 'price-val', money(r.precio, r.moneda)));
+      } else {
+        td.appendChild(el('span', 'price-val', 'Sob consulta'));
+      }
+      if (r.periodo) td.appendChild(el('span', 'price-per', periodo(r)));
+      return td;
+    }
+
+    function renderTabela(rows) {
+      var wrap = document.getElementById('pricesWrap');
+      if (!wrap) return;
+      wrap.textContent = '';
+      if (!rows.length) {
+        wrap.appendChild(el('p', 'prices-status', 'Fale com a gente para receber uma proposta personalizada.'));
+        return;
+      }
+      var grupos = {}, ordem = [];
+      rows.forEach(function (r) {
+        var k = Math.floor((r.orden || 0) / 10);
+        if (!grupos[k]) { grupos[k] = []; ordem.push(k); }
+        grupos[k].push(r);
+      });
+      ordem.forEach(function (k) {
+        var g = el('div', 'price-group');
+        g.appendChild(el('h3', null, GRUPOS[k] || 'Outros serviços'));
+        var t = el('table', 'price-table');
+        var thead = el('thead'), hr = el('tr');
+        [['Serviço', ''], ['O que inclui', ''], ['Valor', 'col-price']].forEach(function (h) {
+          hr.appendChild(el('th', h[1], h[0]));
+        });
+        thead.appendChild(hr); t.appendChild(thead);
+        var tb = el('tbody');
+        grupos[k].forEach(function (r) {
+          var tr = el('tr');
+          var n = el('td', 'col-name', r.nombre);
+          if (promoAtiva(r)) n.appendChild(el('span', 'tag-promo', 'Promo'));
+          tr.appendChild(n);
+          tr.appendChild(el('td', 'col-inc', r.incluye || '—'));
+          tr.appendChild(priceCell(r));
+          tb.appendChild(tr);
+        });
+        t.appendChild(tb); g.appendChild(t); wrap.appendChild(g);
+      });
+    }
+
+    var url = SB_URL + '/rest/v1/servicios_precios'
+      + '?select=codigo,nombre,precio,precio_max,precio_promo,promo_hasta,moneda,desde,periodo,incluye,orden'
+      + '&activo=eq.true&order=orden.asc';
+    fetch(url, { headers: { apikey: SB_KEY } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (rows) { renderPromos(rows); renderTabela(rows); })
+      .catch(function (e) {
+        console.warn('Preços indisponíveis:', e);
+        var wrap = document.getElementById('pricesWrap');
+        if (wrap) { wrap.textContent = ''; wrap.appendChild(el('p', 'prices-status', 'Não foi possível carregar os preços agora. Solicite uma proposta e retornamos com os valores.')); }
+      });
+  })();
+  </script>
 
   <!-- ─── VIDEO LIGHTBOX JS ─────────────────────────── -->
   <script>
