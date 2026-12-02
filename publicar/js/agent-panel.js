@@ -76,11 +76,11 @@ function strategyCardHtml(s){
       ${avoid.length ? `<div class="metric-title">Evitar</div><ul class="meta-row" style="margin:2px 0 0 18px; padding:0;">${avoid.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
       ${s.rationale ? `<details><summary>Por qué esta estrategia</summary><div class="meta-row" style="white-space:pre-wrap;">${esc(s.rationale)}</div></details>` : ''}
 
-      <div class="btn-row" style="flex-wrap:wrap;">
-        ${isDraft ? `<button type="button" onclick="approveStrategy('${s.id}')">Aprobar</button>
-        <button type="button" class="reject" onclick="rejectStrategy('${s.id}')">Rechazar</button>` : ''}
-        <button type="button" class="secondary" onclick="openContentPrompt('strategy','${s.id}')">🎬 Prompt de contenido</button>
-      </div>
+      ${isDraft ? `
+        <div class="btn-row">
+          <button type="button" onclick="approveStrategy('${s.id}')">Aprobar</button>
+          <button type="button" class="reject" onclick="rejectStrategy('${s.id}')">Rechazar</button>
+        </div>` : ''}
     </div>`;
 }
 
@@ -110,9 +110,6 @@ function taskCardHtml(t, mode){
       <button type="button" class="secondary" onclick="reviewAgentTask('${t.id}','rejected')">Descartar</button>`;
   } else if(t.task_type !== 'approve_strategy' && ['done', 'rejected'].includes(t.status)){
     buttons = `<button type="button" class="secondary" onclick="reviewAgentTask('${t.id}','pending')">Reabrir</button>`;
-  }
-  if(mode !== 'closed'){
-    buttons += `<button type="button" class="secondary" onclick="openContentPrompt('task','${t.id}')">🎬 Prompt</button>`;
   }
   const closedPill = mode === 'closed'
     ? `<span class="pill off">${esc({ done:'✅ hecha', rejected:'❌ descartada', cancelled:'⛔ cancelada' }[t.status] || t.status)}</span>` : '';
@@ -170,6 +167,9 @@ async function loadAgentPanel(){
 
   const none = txt => `<div class="meta-row">${txt}</div>`;
   box.innerHTML = `
+    <div class="btn-row" style="margin-bottom:14px;">
+      <button type="button" onclick="openGeneralPrompt()">📅 Plan de la semana</button>
+    </div>
     <h3 class="agent-h">Estrategia del mes</h3>
     ${drafts.length ? `<div class="meta-row" style="margin:-6px 0 8px;">Aprobar una estrategia archiva los otros borradores del mismo mes.</div>` : ''}
     ${drafts.map(strategyCardHtml).join('')}
@@ -207,22 +207,16 @@ async function rejectStrategy(id){
   loadAgentPanel();
 }
 
-// Abre el generador de prompt para una estrategia o una tarea.
-// Para una tarea usa la estrategia vigente (o, si no hay, el último borrador).
-function openContentPrompt(kind, id){
+function openGeneralPrompt(){
   const { strategies, tasks } = lastData;
   const current = strategies.find(s => s.status === 'approved') || strategies.find(s => s.status === 'draft') || null;
-  if(kind === 'strategy'){
-    openPromptModal({ strategy: strategies.find(s => s.id === id) || current, task: null });
-  } else {
-    openPromptModal({ strategy: current, task: tasks.find(t => t.id === id) || null });
-  }
+  openPromptModal({ strategy: current, tasks, general: true });
 }
 
-export { loadAgentPanel, reviewAgentTask, approveStrategy, rejectStrategy, openContentPrompt };
+export { openGeneralPrompt, loadAgentPanel, reviewAgentTask, approveStrategy, rejectStrategy };
 
 // Puente a window: los botones se generan como HTML con onclick="...".
 window.reviewAgentTask = reviewAgentTask;
 window.approveStrategy = approveStrategy;
 window.rejectStrategy = rejectStrategy;
-window.openContentPrompt = openContentPrompt;
+window.openGeneralPrompt = openGeneralPrompt;
