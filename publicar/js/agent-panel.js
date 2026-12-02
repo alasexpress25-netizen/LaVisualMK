@@ -13,6 +13,7 @@
 
 import { sb, selectedClientId } from "./state.js";
 import { setBadgeCount } from "./badges.js";
+import { openPromptModal } from "./prompt-builder.js";
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
 
@@ -29,6 +30,9 @@ const STRATEGY_STATUS = {
   archived: { label: '🗄 archivada', cls: 'off' },
 };
 const OPEN = ['pending', 'needs_approval'];
+
+// Última carga, para armar prompts sin volver a consultar Supabase.
+let lastData = { strategies: [], tasks: [] };
 
 function monthLabel(isoDate){
   if(!isoDate) return '';
@@ -72,11 +76,11 @@ function strategyCardHtml(s){
       ${avoid.length ? `<div class="metric-title">Evitar</div><ul class="meta-row" style="margin:2px 0 0 18px; padding:0;">${avoid.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
       ${s.rationale ? `<details><summary>Por qué esta estrategia</summary><div class="meta-row" style="white-space:pre-wrap;">${esc(s.rationale)}</div></details>` : ''}
 
-      ${isDraft ? `
-        <div class="btn-row">
-          <button type="button" onclick="approveStrategy('${s.id}')">Aprobar</button>
-          <button type="button" class="reject" onclick="rejectStrategy('${s.id}')">Rechazar</button>
-        </div>` : ''}
+      <div class="btn-row" style="flex-wrap:wrap;">
+        ${isDraft ? `<button type="button" onclick="approveStrategy('${s.id}')">Aprobar</button>
+        <button type="button" class="reject" onclick="rejectStrategy('${s.id}')">Rechazar</button>` : ''}
+        <button type="button" class="secondary" onclick="openContentPrompt('strategy','${s.id}')">🎬 Prompt de contenido</button>
+      </div>
     </div>`;
 }
 
@@ -106,6 +110,9 @@ function taskCardHtml(t, mode){
       <button type="button" class="secondary" onclick="reviewAgentTask('${t.id}','rejected')">Descartar</button>`;
   } else if(t.task_type !== 'approve_strategy' && ['done', 'rejected'].includes(t.status)){
     buttons = `<button type="button" class="secondary" onclick="reviewAgentTask('${t.id}','pending')">Reabrir</button>`;
+  }
+  if(mode !== 'closed'){
+    buttons += `<button type="button" class="secondary" onclick="openContentPrompt('task','${t.id}')">🎬 Prompt</button>`;
   }
   const closedPill = mode === 'closed'
     ? `<span class="pill off">${esc({ done:'✅ hecha', rejected:'❌ descartada', cancelled:'⛔ cancelada' }[t.status] || t.status)}</span>` : '';
@@ -145,6 +152,7 @@ async function loadAgentPanel(){
   }
   const strategies = stratRes.data || [];
   const tasks = tasksRes.data || [];
+  lastData = { strategies, tasks };
 
   // Las tareas approve_strategy se resuelven desde la estrategia, no se listan aparte.
   const real = tasks.filter(t => t.task_type !== 'approve_strategy');
@@ -199,9 +207,22 @@ async function rejectStrategy(id){
   loadAgentPanel();
 }
 
-export { loadAgentPanel, reviewAgentTask, approveStrategy, rejectStrategy };
+// Abre el generador de prompt para una estrategia o una tarea.
+// Para una tarea usa la estrategia vigente (o, si no hay, el último borrador).
+function openContentPrompt(kind, id){
+  const { strategies, tasks } = lastData;
+  const current = strategies.find(s => s.status === 'approved') || strategies.find(s => s.status === 'draft') || null;
+  if(kind === 'strategy'){
+    openPromptModal({ strategy: strategies.find(s => s.id === id) || current, task: null });
+  } else {
+    openPromptModal({ strategy: current, task: tasks.find(t => t.id === id) || null });
+  }
+}
+
+export { loadAgentPanel, reviewAgentTask, approveStrategy, rejectStrategy, openContentPrompt };
 
 // Puente a window: los botones se generan como HTML con onclick="...".
 window.reviewAgentTask = reviewAgentTask;
 window.approveStrategy = approveStrategy;
 window.rejectStrategy = rejectStrategy;
+window.openContentPrompt = openContentPrompt;
