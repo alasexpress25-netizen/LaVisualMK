@@ -26,7 +26,10 @@ function getClient(){
 // Los marcadores [[PLANOS_...]] / [[PRECIOS_...]] los reemplaza el webhook del bot con
 // datos de otra base; acá no existen. Se quitan para que la IA no invente precios.
 function cleanKb(txt){
-  return String(txt).replace(/\[\[[A-Z0-9_]+\]\]/g, '(lista de preços não incluída neste prompt: NÃO cite valores nem preços)');
+  return String(txt)
+    .replace(/\[\[[A-Z0-9_]+\]\]/g, '(lista de preços não incluída neste prompt: NÃO cite valores nem preços)')
+    // La regla "nunca mencionar nombres" se conserva, pero sin mandar los nombres reales a la IA externa.
+    .replace(/nem o meu nome,[^.]*?(?=\. |\.$|\.\n|$)/i, 'nem o nome do dono nem o da sócia');
 }
 
 function strategyBlock(s){
