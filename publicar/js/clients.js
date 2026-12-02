@@ -72,6 +72,8 @@ function openEditClientModal(clientId){
   const logoPreview = document.getElementById('editClientLogoPreview');
   logoPreview.src = client.logo_url ? normalizeUrl(client.logo_url) : '';
   logoPreview.style.display = client.logo_url ? 'block' : 'none';
+  document.getElementById('editClientBrandColors').value = client.brand_colors || '';
+  renderBrandColorsPreview();
   document.getElementById('editClientGooglePlaceId').value = client.google_place_id || '';
   document.getElementById('editClientWhatsapp').value = client.referral_whatsapp || '';
   document.getElementById('editClientPlatform').value = account ? account.platform : 'facebook';
@@ -102,6 +104,17 @@ function fillEditAccountFields(account){
 function closeEditClientModal(){
   document.getElementById('editClientModal').classList.remove('open');
 }
+// Colores de marca: se guardan como códigos HEX separados por espacio.
+function parseBrandColors(txt){
+  return (String(txt || '').match(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g) || []).map(c => c.toUpperCase());
+}
+function renderBrandColorsPreview(){
+  const box = document.getElementById('editClientBrandColorsPreview');
+  box.innerHTML = parseBrandColors(document.getElementById('editClientBrandColors').value).map(c =>
+    `<span title="${c}" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;"><span style="width:18px;height:18px;border-radius:4px;border:1px solid #666;background:${c};display:inline-block;"></span>${c}</span>`
+  ).join('');
+}
+document.getElementById('editClientBrandColors').addEventListener('input', renderBrandColorsPreview);
 document.getElementById('editClientLogoUrl').addEventListener('input', (e) => {
   const preview = document.getElementById('editClientLogoPreview');
   preview.src = e.target.value ? normalizeUrl(e.target.value) : '';
@@ -116,8 +129,9 @@ async function saveClientEdit(e){
   const logo_url = normalizeUrl(document.getElementById('editClientLogoUrl').value);
   const google_place_id = document.getElementById('editClientGooglePlaceId').value || null;
   const referral_whatsapp = document.getElementById('editClientWhatsapp').value || null;
+  const brand_colors = parseBrandColors(document.getElementById('editClientBrandColors').value).join(' ') || null;
 
-  const { error } = await sb.from('socialbot_clients').update({ name, sales_link, logo_url, google_place_id, referral_whatsapp }).eq('id', clientId);
+  const { error } = await sb.from('socialbot_clients').update({ name, sales_link, logo_url, google_place_id, referral_whatsapp, brand_colors }).eq('id', clientId);
   if(error){ alert(error.message); return; }
 
   // Igual que en createClient: page_id y page_access_token son NOT NULL en

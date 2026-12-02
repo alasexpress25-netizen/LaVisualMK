@@ -5,6 +5,7 @@
 // No llama a ninguna API: solo arma texto y lo copia.
 
 import { clientsCache, sb, selectedClientId } from "./state.js";
+import { normalizeUrl } from "./utils.js";
 
 // Ficha del negocio: el nombre está en socialbot_clients; tema, tono y base de
 // conocimiento están en socialbot_ai_settings (pestaña "Config. IA").
@@ -76,6 +77,12 @@ function buildPrompt({ strategy, tasks, lang, notes }){
     c.tone ? `- Tono de marca: ${c.tone}` : '',
     c.knowledge_base ? `- Información real del negocio:\n${cleanKb(c.knowledge_base)}` : '',
   ].filter(Boolean).join('\n');
+  const logo = c.logo_url ? normalizeUrl(c.logo_url) : '';
+  const brand = [
+    'MARCA (para el diseño de videos e imágenes; copiá estos datos tal cual en cada prompt de la sección 7):',
+    `- Logo (link): ${logo || '[COMPLETAR]'}`,
+    `- Colores (HEX): ${c.brand_colors || '[COMPLETAR]'}`,
+  ].join('\n');
 
   return [
     `Actuá como la jefa/jefe de marketing de una agencia de redes sociales (La Visual MK). Vas a dirigir la agencia estas semanas: decidís qué se publica, cuándo y cómo, y me guiás paso a paso.`,
@@ -83,6 +90,8 @@ function buildPrompt({ strategy, tasks, lang, notes }){
     todayBr() ? `HOY ES: ${todayBr()} (hora de Brasil, Santa Catarina). Si hoy no es lunes, armá los 7 días del programa empezando mañana, con la fecha de cada día.` : '',
     '',
     biz,
+    '',
+    brand,
     '',
     strategyBlock(strategy),
     '',
@@ -102,8 +111,8 @@ function buildPrompt({ strategy, tasks, lang, notes }){
     `6. CÓMO SABER SI FUNCIONÓ: 3 números simples para mirar el domingo y qué sería una buena señal. Sé honesto: si hay pocos datos, decilo.`,
     `7. CREAR CON IA: Federico NO edita video ni diseña: la IA entrega el archivo terminado. Para cada publicación del programa (reel, carrusel, imagen o historia), un bloque con:`,
     `   a) HERRAMIENTA: pedir el archivo final (MP4 vertical 1080x1920 para reel; PNG 1080x1350 para carrusel o imagen; 1080x1920 para historia). Sugerí una IA que pueda crear y devolver archivos (por ejemplo Claude en una sesión con herramientas de archivos; Gemini u otra solo si genera video). Aclará que un chat común puede no poder editar videos subidos: en ese caso que Federico pida solo el guion y los textos. Regla de contenido: lo que muestra el producto (pantallas LED, panel de control, locales, clientes, resultados) tiene que salir de clips o fotos REALES de Federico; la IA puede crear por su cuenta solo animación gráfica (fondos de marca, texto animado, íconos simples, barras o contadores abstractos) y nunca simular pantallas, paneles, locales, personas ni resultados reales.`,
-    `   b) QUÉ ENTREGARLE A LA IA: lista corta con (1) el prompt de abajo, (2) los clips o fotos reales que ya tenga, indicando a qué escena corresponde cada uno, (3) logo y colores de la marca (si no están acá, escribí [COMPLETAR]). Si no tiene clip para una escena, el prompt le dice a la IA que la cree como animación gráfica, o que le pida a Federico un clip puntual (máximo 3 clips, de 5 a 10 segundos, con el celular, diciendo exactamente qué grabar).`,
-    `   c) PROMPT LISTO PARA PEGAR: en un bloque de código, en español, ya completado con los datos de ESA publicación y los datos reales de la ficha del negocio (nombre, tono, diferenciales, contacto, prohibiciones), para pegar tal cual sin editar. Tiene que pedir: primero, una lista corta de los clips reales que necesita de Federico (solo los imprescindibles); después, el archivo terminado: para reel, MP4 vertical de 15 a 25 segundos con el texto en pantalla de la sección 4 (grande, legible, con subtítulos), sin música con derechos de autor (si no tiene música libre, sin audio y que avise) y una portada PNG; para carrusel o imagen, un PNG por slide con el texto de la sección 4; para historia, un PNG por frame. En todos, textos en ${lang}, sin inventar datos, precios, testimonios ni imágenes falsas del producto.`,
+    `   b) QUÉ ENTREGARLE A LA IA: lista corta con (1) el prompt de abajo, (2) los clips o fotos reales que ya tenga, indicando a qué escena corresponde cada uno, (3) el logo (que ya va como link dentro del prompt; si la IA no puede abrir links, adjuntar el archivo del logo). Si no tiene clip para una escena, el prompt le dice a la IA que la cree como animación gráfica, o que le pida a Federico un clip puntual (máximo 3 clips, de 5 a 10 segundos, con el celular, diciendo exactamente qué grabar).`,
+    `   c) PROMPT LISTO PARA PEGAR: en un bloque de código, en español, ya completado con los datos de ESA publicación y los datos reales de la ficha del negocio (nombre, tono, diferenciales, contacto, prohibiciones) y de la sección MARCA (link del logo y colores HEX, que la IA debe usar en el diseño), para pegar tal cual sin editar. Tiene que pedir: primero, una lista corta de los clips reales que necesita de Federico (solo los imprescindibles); después, el archivo terminado: para reel, MP4 vertical de 15 a 25 segundos con el texto en pantalla de la sección 4 (grande, legible, con subtítulos), sin música con derechos de autor (si no tiene música libre, sin audio y que avise) y una portada PNG; para carrusel o imagen, un PNG por slide con el texto de la sección 4; para historia, un PNG por frame. En todos, textos en ${lang}, sin inventar datos, precios, testimonios ni imágenes falsas del producto.`,
     '',
     `REGLAS:`,
     `- No inventes datos, precios, clientes, resultados ni testimonios. Usá solo lo que está acá; si falta algo, escribí [COMPLETAR].`,
