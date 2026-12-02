@@ -55,6 +55,13 @@ function taskLine(t){
   return `- ${t.title}${bits.length ? ` [${bits.join(' | ')}]` : ''}${p.reason ? `\n    Motivo: ${p.reason}` : ''}`;
 }
 
+// Fecha de hoy en horario de Brasil (Santa Catarina), para que la IA sepa desde qué día armar el plan.
+function todayBr(){
+  try{
+    return new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  }catch{ return ''; }
+}
+
 function buildPrompt({ strategy, tasks, lang, notes }){
   const c = getClient();
   const open = (tasks || []).filter(t => OPEN_ST.includes(t.status) && t.task_type !== 'approve_strategy');
@@ -70,6 +77,7 @@ function buildPrompt({ strategy, tasks, lang, notes }){
   return [
     `Actuá como la jefa/jefe de marketing de una agencia de redes sociales (La Visual MK). Vas a dirigir la agencia estas semanas: decidís qué se publica, cuándo y cómo, y me guiás paso a paso.`,
     `Quien te habla es Federico: programador y técnico, NO sabe de marketing y tiene poco tiempo. Hablame en español simple, sin jerga (si usás un término técnico, explicalo en una línea). La agencia todavía no tiene clientes externos: los clientes actuales son la propia agencia y negocios de Federico.`,
+    todayBr() ? `HOY ES: ${todayBr()} (hora de Brasil, Santa Catarina). Si hoy no es lunes, armá los 7 días del programa empezando mañana, con la fecha de cada día.` : '',
     '',
     biz,
     '',
@@ -82,17 +90,22 @@ function buildPrompt({ strategy, tasks, lang, notes }){
     ideas.length ? ideas.map(taskLine).join('\n') : '- (ninguna)',
     notes ? `\nNOTAS DE FEDERICO PARA ESTA SEMANA:\n${notes}` : '',
     '',
-    `LO QUE NECESITO: un archivo .md de máximo 2 páginas, para imprimir o tener abierto, con estas secciones:`,
+    `LO QUE NECESITO: un archivo .md para imprimir o tener abierto, con estas secciones (las secciones 1 a 6 ocupan máximo 2 páginas; la 7 puede ser más larga):`,
     `1. RESUMEN: 5 líneas sobre cómo está este cliente y qué es lo más importante esta semana.`,
     `2. QUÉ HACER CON CADA TAREA E IDEA DEL PANEL: una línea por cada una, diciendo si marcarla Hecha, Descartar o Vista, y por qué. Si algo parece un falso positivo o tiene pocos datos, decilo claro.`,
-    `3. PROGRAMA SEMANAL: tabla de lunes a domingo con: DÍA | HORA (zona horaria de Brasil, Santa Catarina) | QUÉ PUBLICAR (formato, pilar e idea con su gancho) | CÓMO HACERLO (3 pasos cortos: qué grabar o preparar, con qué material, cuánto tarda) | QUIÉN (Federico, la IA o la socia). Respetá el mix de formatos de la estrategia, solo 3 publicaciones por semana al empezar (4 como máximo): la constancia importa más que la cantidad. Asumí que Federico tiene unos 30 a 45 minutos por día, porque tiene poco tiempo, salvo que las notas digan otra cosa. Hacé el plan lo más liviano posible. Si no hay datos de mejores horarios, usá horarios comunes y marcalos como "hipótesis a probar".`,
-    `4. LISTO PARA COPIAR: para cada publicación del programa, el texto en pantalla, el caption y 5 a 8 hashtags, ya escritos en ${lang}.`,
+    `3. PROGRAMA SEMANAL: tabla de lunes a domingo con: DÍA | HORA (zona horaria de Brasil, Santa Catarina) | QUÉ PUBLICAR (formato, pilar e idea con su gancho) | CÓMO HACERLO (3 pasos cortos: qué grabar o preparar, con qué material, cuánto tarda) | QUIÉN (Federico, la IA o la socia). Respetá el mix de formatos de la estrategia (con 3 publicaciones, repartilos redondeando al más cercano; si hay un formato con poco %, no lo fuerces), solo 3 publicaciones por semana al empezar (4 como máximo): la constancia importa más que la cantidad. Asumí que Federico tiene unos 30 a 45 minutos por día, porque tiene poco tiempo, salvo que las notas digan otra cosa. Hacé el plan lo más liviano posible. Si no hay datos de mejores horarios, usá horarios comunes y marcalos como "hipótesis a probar".`,
+    `4. LISTO PARA COPIAR: para cada publicación del programa, el texto en pantalla, el caption y 5 a 8 hashtags, ya escritos en ${lang}. Si es reel: el texto en pantalla escena por escena (3 a 5 escenas). Si es carrusel: el texto de cada slide (5 a 7 slides). Si es historia: el texto de cada frame (3 a 5 frames). El caption termina con una llamada a la acción clara (comentar o escribir por DM) y, si la ficha lo permite, el contacto.`,
     `5. RUTINA DIARIA: qué hago cada día en 15 minutos (responder mensajes y comentarios, revisar el panel, etc.) y a qué hora.`,
     `6. CÓMO SABER SI FUNCIONÓ: 3 números simples para mirar el domingo y qué sería una buena señal. Sé honesto: si hay pocos datos, decilo.`,
+    `7. CREAR CON IA: para cada publicación del programa (reel, carrusel, imagen o historia), un bloque con:`,
+    `   a) HERRAMIENTAS: qué usar para producirla. Sugerí: un chat de IA (Claude, ChatGPT o Gemini, el que prefiera) para el guion y los textos; CapCut para editar reels (cortes, subtítulos automáticos); Canva para carruseles, imágenes e historias. Si el formato es reel, aclará que el video debe grabarse con material real (las pantallas, el panel, el local); no sugieras generar con IA videos o fotos falsos del producto, de clientes o de resultados.`,
+    `   b) QUÉ PEGARLE O ADJUNTARLE A LA IA: lista corta y concreta de lo que Federico tiene que reunir (por ejemplo: el texto de la sección 4 de esa publicación, la ficha del negocio, el material grabado o las fotos disponibles, los colores y logo de la marca si no están acá escribí [COMPLETAR]).`,
+    `   c) PROMPT LISTO PARA PEGAR: en un bloque de código, escrito en español, ya completado con los datos de ESA publicación y los datos reales de la ficha del negocio (nombre, tono, diferenciales, contacto, prohibiciones), de modo que se pueda pegar tal cual sin editar nada. Tiene que pedirle a la IA el paquete de producción: para reel, un guion escena por escena con duración total (15 a 30 segundos), qué grabar en cada escena (plano y material real), texto en pantalla, audio (que use la música gratuita de la propia app, sin nombrar canciones ni artistas), portada y los pasos de edición en CapCut; para carrusel o imagen, el texto de cada slide, la indicación visual de cada slide (tamaño 1080x1350), y los pasos en Canva; para historia, 3 a 5 frames (1080x1920) con texto y llamada a la acción. En todos, que escriba los textos publicables en ${lang} y que no invente datos, precios ni testimonios.`,
     '',
     `REGLAS:`,
     `- No inventes datos, precios, clientes, resultados ni testimonios. Usá solo lo que está acá; si falta algo, escribí [COMPLETAR].`,
-    `- No prometas resultados.`,
+    `- No prometas resultados. Los datos y diferenciales de la ficha se pueden usar tal cual, pero no los conviertas en garantías absolutas (evitá "garantizado", "100%", "cero fallas" y parecidos).`,
+    `- Respetá las prohibiciones de la ficha del negocio (por ejemplo: no citar precios que no estén en la lista, no mencionar nombres de personas). Eso vale para todos los textos publicables y para los prompts de la sección 7.`,
     `- Evitá lo que la estrategia dice que no funcionó (por ejemplo, ganchos en forma de pregunta).`,
     `- Directo y práctico: prefiero acciones concretas antes que teoría.`,
   ].filter(l => l !== undefined && l !== null).join('\n').replace(/\n{3,}/g, '\n\n');
@@ -111,7 +124,7 @@ function openPromptModal({ strategy, tasks }){
         <strong style="color:var(--gold,#c9a227);">Plan de la semana</strong>
         <button type="button" class="secondary" id="pmClose">Cerrar</button>
       </div>
-      <div class="meta-row" style="margin-top:6px;">1) Copiá el prompt. 2) Pegalo en Claude. 3) Te devuelve el plan con días, horarios y textos listos.</div>
+      <div class="meta-row" style="margin-top:6px;">1) Copiá el prompt. 2) Pegalo en Claude. 3) Te devuelve el plan con días, horarios y textos listos. 4) Al final del plan hay una sección \"CREAR CON IA\": copiá el bloque de cada publicación y pegalo en la herramienta que te indica.</div>
       <label style="display:block;margin:12px 0 6px;">Notas de esta semana (opcional: tiempo disponible, eventos, cosas que ya publicaste)
         <input type="text" id="pmNotes" style="width:100%;" placeholder="Ej: solo tengo 30 min por día, el jueves viajo">
       </label>
@@ -119,8 +132,6 @@ function openPromptModal({ strategy, tasks }){
       <div class="btn-row" style="flex-wrap:wrap;">
         <button type="button" id="pmCopy">📋 Copiar</button>
         <button type="button" class="secondary" data-ai="claude">Abrir Claude</button>
-        <button type="button" class="secondary" data-ai="chatgpt">Abrir ChatGPT</button>
-        <button type="button" class="secondary" data-ai="gemini">Abrir Gemini</button>
       </div>
       <div class="meta-row" id="pmMsg"></div>
     </div>`;
@@ -151,8 +162,6 @@ function openPromptModal({ strategy, tasks }){
     const short = q.length < 6000;
     const urls = {
       claude:  short ? `https://claude.ai/new?q=${q}` : 'https://claude.ai/new',
-      chatgpt: short ? `https://chatgpt.com/?q=${q}`  : 'https://chatgpt.com/',
-      gemini:  'https://gemini.google.com/app',
     };
     window.open(urls[btn.dataset.ai], '_blank', 'noopener');
   }));
