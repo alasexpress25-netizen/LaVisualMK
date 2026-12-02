@@ -75,6 +75,13 @@ function taskBlock(t){
   return lines.join('\n');
 }
 
+// Los marcadores [[PLANOS_IMPACTO_TV]] / [[PRECIOS_...]] los reemplaza el webhook del bot
+// con datos de otra base; acá no existen. Se quitan para no dejar un hueco que la IA
+// podría rellenar inventando precios.
+function cleanKb(txt){
+  return String(txt).replace(/\[\[[A-Z0-9_]+\]\]/g, '(lista de preços não incluída neste prompt: NÃO cite valores nem preços)');
+}
+
 function buildPrompt({ strategy, task, format, lang, count }){
   const c = getClient();
   const f = FORMATS[format] || FORMATS.reel;
@@ -82,7 +89,7 @@ function buildPrompt({ strategy, task, format, lang, count }){
     `NEGOCIO: ${c.name || '(sin nombre)'}`,
     c.topics ? `- Temas / servicios: ${c.topics}` : '',
     c.tone ? `- Tono de marca: ${c.tone}` : '',
-    c.knowledge_base ? `- Información real del negocio:\n${c.knowledge_base}` : '',
+    c.knowledge_base ? `- Información real del negocio:\n${cleanKb(c.knowledge_base)}` : '',
   ].filter(Boolean).join('\n');
 
   return [
