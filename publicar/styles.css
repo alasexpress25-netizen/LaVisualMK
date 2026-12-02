@@ -392,3 +392,11 @@
   .account-row{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:6px 0; padding:8px 12px; border:1px solid var(--line); border-radius:var(--radius); }
   .account-row-name{ font-size:13px; }
   .account-row-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-left:auto; }
+
+  /* Pestaña Agentes (js/agent-panel.js) */
+  .agent-h{ font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:22px 0 10px; font-weight:600; }
+  .agent-pillar{ display:grid; grid-template-columns:minmax(120px,2fr) 3fr 36px; gap:10px; align-items:center; margin:4px 0; font-size:13px; }
+  .agent-pillar-bar{ background:var(--dark2); border-radius:99px; height:8px; overflow:hidden; }
+  .agent-pillar-bar span{ display:block; height:100%; background:var(--gold); border-radius:99px; }
+  .agent-pillar-w{ text-align:right; color:var(--muted); font-size:12px; }
+  @media (max-width:480px){ .agent-pillar{ grid-template-columns:1fr 36px; } .agent-pillar-bar{ grid-column:1 / -1; order:3; } }

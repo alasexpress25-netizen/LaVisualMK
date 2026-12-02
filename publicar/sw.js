@@ -19,7 +19,7 @@
 //    actualiza en segundo plano" (stale-while-revalidate), para que carguen
 //    instantáneo y a la vez se mantengan al día solos.
 
-const CACHE_NAME = 'lavmk-agencia-v2';
+const CACHE_NAME = 'lavmk-agencia-v3';
 const APP_SHELL = [
   './',
   './index.html',

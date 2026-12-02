@@ -14,6 +14,7 @@ import { renderHomeView, renderMetrics } from "./metrics.js";
 import { loadClientHealth } from "./client-health.js";
 import { buildPlanCalendarHtml, buildPlanHistoryHtml } from "./content-plan.js";
 import { renderPostsList } from "./posts.js";
+import { loadAgentPanel } from "./agent-panel.js";
 // Los siguientes imports son por efecto lateral: cada uno de estos
 // archivos termina con window.funcion = funcion para exponer sus
 // funciones a los onclick="..." generados en el HTML (inline y via
@@ -82,6 +83,7 @@ async function loadClients(){
   updateClientesBadge();
   updateReferidosBadge();
   updateQuejasBadge();
+  loadAgentPanel();
   loadClientHealth(clients);
 
   // A partir de acá, todo lo pesado (cuentas, IA, horarios, medios, reglas,
