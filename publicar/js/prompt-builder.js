@@ -3,7 +3,7 @@
 // pegar en Claude, ChatGPT o Gemini (guion de reel, historias o carrusel).
 // No llama a ninguna API: solo arma texto y lo copia al portapapeles.
 
-import { clientsCache, selectedClientId } from "./state.js";
+import { clientsCache, sb, selectedClientId } from "./state.js";
 
 const FORMATS = {
   reel: {
@@ -35,9 +35,21 @@ Para CADA idea entregame: concepto visual, texto en la imagen (máx. 12 palabras
 
 const FORMAT_KEY = { reel: 'reel', video: 'reel', story: 'story', carousel: 'carousel', image: 'image' };
 
+// Ficha del negocio: el nombre está en socialbot_clients; tema, tono y base de
+// conocimiento están en socialbot_ai_settings (la pestaña "Config. IA").
+let aiSettings = {};
+async function loadAiSettings(){
+  aiSettings = {};
+  const id = selectedClientId;
+  if(!id) return;
+  const { data } = await sb.from('socialbot_ai_settings')
+    .select('topics, tone, knowledge_base, default_hashtags').eq('client_id', id).limit(1);
+  if(id === selectedClientId) aiSettings = (data && data[0]) || {};
+}
+
 function getClient(){
   const c = clientsCache[selectedClientId]?.client || {};
-  return c;
+  return { ...c, ...Object.fromEntries(Object.entries(aiSettings).filter(([, v]) => v)) };
 }
 
 function strategyBlock(s){
@@ -137,6 +149,7 @@ function openPromptModal({ strategy, task }){
   };
   ['pmFormat', 'pmLang', 'pmCount'].forEach(id => $(id).addEventListener('change', refresh));
   refresh();
+  loadAiSettings().then(refresh).catch(() => {});
 
   const copy = async () => {
     const text = $('pmText').value;
